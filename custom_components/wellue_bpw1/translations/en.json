@@ -1,0 +1,92 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the watch to set up. It must be in Bluetooth range and not connected to a phone.",
+        "data": {
+          "address": "Watch"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Set up {name}?"
+      }
+    },
+    "abort": {
+      "already_configured": "This watch is already configured.",
+      "already_in_progress": "Setup of this watch is already in progress.",
+      "no_devices_found": "No BPW1 watch was found in Bluetooth range."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "poll_interval": "Sync interval"
+        },
+        "data_description": {
+          "poll_interval": "Minutes between history downloads while the watch is in range."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "measure_blood_pressure": {
+        "name": "Measure blood pressure"
+      }
+    },
+    "sensor": {
+      "systolic": {
+        "name": "Systolic"
+      },
+      "diastolic": {
+        "name": "Diastolic"
+      },
+      "pulse": {
+        "name": "Pulse"
+      },
+      "last_measurement": {
+        "name": "Last measurement",
+        "state_attributes": {
+          "started_on_watch": {
+            "name": "Started on watch"
+          }
+        }
+      },
+      "heart_rate": {
+        "name": "Heart rate",
+        "state_attributes": {
+          "measured_at": {
+            "name": "Measured at"
+          }
+        }
+      },
+      "spo2": {
+        "name": "Blood oxygen",
+        "state_attributes": {
+          "measured_at": {
+            "name": "Measured at"
+          }
+        }
+      },
+      "steps_today": {
+        "name": "Steps today"
+      },
+      "last_sync": {
+        "name": "Last sync"
+      }
+    }
+  },
+  "exceptions": {
+    "not_in_range": {
+      "message": "The watch is not in Bluetooth range."
+    },
+    "measure_failed": {
+      "message": "Could not measure blood pressure: {error}"
+    },
+    "no_result": {
+      "message": "The watch did not report a result. Check that it is worn correctly and try again."
+    }
+  }
+}

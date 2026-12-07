@@ -1,0 +1,35 @@
+{
+  "entity": {
+    "button": {
+      "measure_blood_pressure": {
+        "default": "mdi:heart-plus"
+      }
+    },
+    "sensor": {
+      "systolic": {
+        "default": "mdi:heart-pulse"
+      },
+      "diastolic": {
+        "default": "mdi:heart-pulse"
+      },
+      "pulse": {
+        "default": "mdi:pulse"
+      },
+      "last_measurement": {
+        "default": "mdi:clock-check-outline"
+      },
+      "heart_rate": {
+        "default": "mdi:heart-pulse"
+      },
+      "spo2": {
+        "default": "mdi:water-percent"
+      },
+      "steps_today": {
+        "default": "mdi:walk"
+      },
+      "last_sync": {
+        "default": "mdi:sync"
+      }
+    }
+  }
+}

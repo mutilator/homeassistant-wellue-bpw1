@@ -1,0 +1,19 @@
+{
+  "domain": "wellue_bpw1",
+  "name": "Wellue BPW1",
+  "bluetooth": [
+    {
+      "local_name": "BPW1",
+      "connectable": true
+    }
+  ],
+  "codeowners": ["@mutilator"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/mutilator/homeassistant-wellue-bpw1",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mutilator/homeassistant-wellue-bpw1/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
