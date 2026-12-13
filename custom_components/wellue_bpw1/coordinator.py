@@ -293,9 +293,13 @@ class BPW1Coordinator(ActiveBluetoothDataUpdateCoordinator[BPW1Data]):
             self._history_seen = True
 
     def _fire_bp_event(self, reading: BPReading) -> None:
-        device = dr.async_get(self.hass).async_get_device(
-            connections={(dr.CONNECTION_BLUETOOTH, self.address)}
+        # The entry has exactly one device. Looking it up by connection
+        # (device_registry.async_get_device) is deprecated since 2026.11 and
+        # stops working in 2027.8.
+        devices = dr.async_entries_for_config_entry(
+            dr.async_get(self.hass), self.config_entry.entry_id
         )
+        device = devices[0] if devices else None
         self.hass.bus.async_fire(
             EVENT_BLOOD_PRESSURE,
             {

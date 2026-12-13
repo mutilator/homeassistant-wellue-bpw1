@@ -11,6 +11,7 @@ from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN, SERVICE_PRE
 from homeassistant.const import ATTR_ENTITY_ID
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.wellue_bpw1.const import EVENT_BLOOD_PRESSURE
@@ -33,6 +34,7 @@ async def test_press_measures_and_fires_event(
     config_entry: MockConfigEntry,
     fake_watch: FakeWatch,
     mock_connect: Any,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     """Pressing starts a measurement, updates the sensors and fires an event."""
     await setup_and_poll(hass, config_entry)
@@ -56,7 +58,10 @@ async def test_press_measures_and_fires_event(
     data = events[0].data
     assert (data["systolic"], data["diastolic"], data["pulse"]) == (131, 85, 77)
     assert data["measured_at"] == "2026-01-21T19:45:10-05:00"
-    assert data["device_id"] is not None
+    (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), config_entry.entry_id)
+    assert data["device_id"] == device.id
+    # No deprecated device-registry lookup (removed in Home Assistant 2027.8).
+    assert "is deprecated" not in caplog.text
 
 
 async def test_press_without_result(

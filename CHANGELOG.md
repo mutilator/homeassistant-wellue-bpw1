@@ -5,6 +5,12 @@ All notable changes to the Wellue BPW1 Home Assistant integration will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1]
+
+### Fixed
+
+- Stop using the device-registry lookup by connection (`device_registry.async_get_device`), which Home Assistant 2026.11 deprecates and 2027.8 removes. Home Assistant logged a warning for every blood pressure event; the event's `device_id` is unchanged.
+
 ## [1.0.0]
 
 ### Added
