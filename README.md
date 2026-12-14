@@ -33,6 +33,10 @@
 
 Readings keep their last value while the watch is out of range, and through Home Assistant restarts. Battery and steps become unavailable instead.
 
+![Wellue BPW1 entities in Home Assistant](img/entities.png)
+
+_The device page while the watch is out of range: battery and steps are unavailable, and the readings keep their last values._
+
 > **Warning:** pressing **Measure blood pressure** inflates the cuff on the wearer's wrist. Only press it when the watch is worn correctly. The result arrives after about 35 seconds.
 
 ## How it works
