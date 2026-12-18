@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 from unittest.mock import patch
 
@@ -20,6 +21,8 @@ from custom_components.wellue_bpw1.diagnostics import (
 )
 
 from .conftest import (
+    ADDRESS,
+    TITLE,
     FakeWatch,
     build_steps_frame,
     encode_date,
@@ -155,11 +158,18 @@ async def test_unload_and_remove(
 async def test_diagnostics(
     hass: HomeAssistant, config_entry: MockConfigEntry, mock_connect: Any
 ) -> None:
-    """Diagnostics include the latest readings."""
+    """Diagnostics say whether syncing works, without health data or the address."""
     await setup_and_poll(hass, config_entry)
     diag = await async_get_config_entry_diagnostics(hass, config_entry)
     assert diag["last_poll_successful"] is True
-    assert diag["data"]["blood_pressure"]["systolic"] == 126
+    assert set(diag) == {
+        "options", "available", "last_poll_successful", "poll_interval_seconds", "data"
+    }
+    assert set(diag["data"]) == {"last_measured", "steps_date", "battery", "last_sync"}
+    assert diag["data"]["last_measured"]["blood_pressure"] is not None
+    dumped = json.dumps(diag)
+    for leak in ("systolic", "diastolic", "pulse", "steps_today", TITLE, ADDRESS):
+        assert leak not in dumped, leak
 
 
 async def test_options_change_poll_interval(

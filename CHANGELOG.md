@@ -5,6 +5,16 @@ All notable changes to the Wellue BPW1 Home Assistant integration will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2]
+
+### Security
+
+- Diagnostics no longer include reading values, the step count or the entry title, which carried part of the Bluetooth address. They keep the options, battery and when each reading was taken.
+
+### Documentation
+
+- The README lists every write the integration sends to the watch, when, and what was observed on a real BPW1.
+
 ## [1.0.1]
 
 ### Fixed

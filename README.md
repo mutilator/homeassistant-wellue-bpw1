@@ -50,6 +50,17 @@ _The device page while the watch is out of range: battery and steps are unavaila
 - The watch keeps its history after a sync, so the phone app still sees everything.
 - Reading times come from the watch's clock. The integration corrects the clock on every connection, but readings taken while the clock was wrong keep their wrong dates.
 
+## What it writes to the watch
+
+Reading the watch takes a feature request, a history request, a battery read, and acknowledgements of the data frames the watch sends, as the MasWear app does. Beyond that, the integration sends only these writes, each checked on a real BPW1:
+
+| Write | When | Checked on | Observed effect |
+|---|---|---|---|
+| Set the time zone (command `09/00`) and the clock (`02/08`) | Every connection | BPW1, December 2026. The watch's firmware version can't be read over Bluetooth. | The clock, which read 9 February 2026, was correct afterwards. |
+| Start a blood pressure measurement (`06/05`) | Only when you press **Measure blood pressure** | Same watch | The cuff inflated, and the watch sent the result about 34 seconds later. |
+
+It never sends the watch's factory-reset, unbind or firmware-update commands.
+
 ## Security and privacy
 
 The BPW1's Bluetooth link has **no pairing and no encryption**. This is a property of the watch, not of this integration. A capture of a full sync showed no pairing exchange, and the watch always uses the same fixed public address. In practice:
@@ -58,7 +69,7 @@ The BPW1's Bluetooth link has **no pairing and no encryption**. This is a proper
 - Readings travel in plain text, so a nearby radio sniffer can record them during any sync, including syncs with the phone app.
 - The fixed address lets anyone who has seen the watch once recognize it again, and so track when its wearer is nearby.
 
-There is nothing this integration can do to fix this. Keep it in mind when you wear the watch in public. When reporting issues, don't post your watch's address or unredacted debug logs, because the logs contain your readings.
+There is nothing this integration can do to fix this. Keep it in mind when you wear the watch in public. When reporting issues, don't post your watch's address or unredacted debug logs, because the logs contain your readings. Diagnostics downloads leave out your readings and the watch's address and name.
 
 ## Automations
 
